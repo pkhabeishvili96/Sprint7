@@ -49,7 +49,8 @@ public class LoginCourierTest extends BaseTest {
         LoginCourierModel loginCourier = new LoginCourierModel(LOGIN, null);
         loginCourier(loginCourier)
                 .then()
-                .statusCode(HTTP_BAD_REQUEST); // тест падает при ошибке 400 HTTP_BAD_REQUEST
+                .statusCode(HTTP_BAD_REQUEST) // тест падает при ошибке 400 HTTP_BAD_REQUEST
+                .body("message", equalTo("Недостаточно данных для входа"));
     }
 
     @Test
