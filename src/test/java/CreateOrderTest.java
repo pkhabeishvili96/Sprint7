@@ -1,11 +1,16 @@
 import io.qameta.allure.Description;
 import java.util.List;
+
+import io.qameta.allure.junit4.DisplayName;
+import io.restassured.response.Response;
 import model.CreateOrderModel;
+import org.junit.After;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 
 import static org.hamcrest.Matchers.notNullValue;
+import static steps.OrderSteps.cancelOrder;
 import static steps.OrderSteps.createOrder;
 import static java.net.HttpURLConnection.*;
 
@@ -18,7 +23,7 @@ public class CreateOrderTest extends BaseTest {
         this.color = color;
     }
 
-    @Parameterized.Parameters
+    @Parameterized.Parameters(name = "Тестовые данные: {0} {1}")
     public static Object[] getColor() {
         return new Object[][] {
                 {List.of("BLACK")},
@@ -29,6 +34,7 @@ public class CreateOrderTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Создание заказа с цветом")
     @Description("Проверяем выбор цвета в заказе")
     public void createOrderColorTest() {
         CreateOrderModel order = new CreateOrderModel(color);
@@ -36,5 +42,15 @@ public class CreateOrderTest extends BaseTest {
                 .then()
                 .statusCode(HTTP_CREATED)
                 .body("track", notNullValue());
+    }
+
+    @After
+    public void cleanUp(){
+        CreateOrderModel order = new CreateOrderModel(color);
+        Response response = createOrder(order);
+        if (response.statusCode() == HTTP_CREATED) {
+            int track = response.jsonPath().getInt("track");
+            cancelOrder(track);
+        }
     }
 }

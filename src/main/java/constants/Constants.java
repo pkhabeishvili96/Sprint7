@@ -8,7 +8,8 @@ public class Constants {
     public static final String LOGIN_COURIER = "/api/v1/courier/login";
     public static final String POST_ORDER = "/api/v1/orders";
     public static final String GET_ORDER = "/api/v1/orders";
-    public static final String LOGIN = "kalinka555";
+    public static final String CANCEL_ORDER = "/api/v1/orders/cancel?track=%d";
+    public static final String LOGIN = "kalinka555" + System.currentTimeMillis();
     public static final String PASSWORD = "1234";
     public static final String FIRSTNAME = "kalinka";
 }

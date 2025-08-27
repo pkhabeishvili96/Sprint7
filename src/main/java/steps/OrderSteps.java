@@ -21,4 +21,11 @@ public class OrderSteps {
                 .log().all()
                 .extract().response();
     }
+
+    @Step("Отменить заказ")
+    public static Response cancelOrder(int track) {
+        return given()
+                .when()
+                .put(String.format(CANCEL_ORDER, track));
+    }
 }
